@@ -2587,7 +2587,6 @@ main.container-fluid > .row {
   }
 
   main.container-fluid > .row > .col-sm-6 { grid-column: span 6; }
-  main.container-fluid > .row > .col-sm-3 { grid-column: span 3; }
   main.container-fluid > .row > .col-sm-12 { grid-column: 1 / -1; }
 
   /* The console column (grid row 3) fills remaining space. */
@@ -2614,32 +2613,34 @@ main.container-fluid > .row {
 
 @media (min-width: 576px) and (min-height: 721px) {
   /* On viewports taller than 720px, share the remaining vertical space
-     equally between the info row (file/globals/locals) and the console. */
+     equally between the info row (file/variables) and the console. */
   main.container-fluid > .row {
     grid-template-rows: 1fr auto 1fr auto;
   }
 
-  main.container-fluid > .row > .col-sm-6,
-  main.container-fluid > .row > .col-sm-3 {
+  main.container-fluid > .row > .col-sm-6 {
     min-height: 0;
     display: flex;
     flex-direction: column;
   }
 
-  main.container-fluid > .row > .col-sm-6 > .infobox-label,
-  main.container-fluid > .row > .col-sm-3 > .infobox-label {
+  main.container-fluid > .row > .col-sm-6 > .infobox-label {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
   }
 
-  main.container-fluid > .row > .col-sm-6 .info,
-  main.container-fluid > .row > .col-sm-3 .info {
+  main.container-fluid > .row > .col-sm-6 .info {
     flex: 1 1 auto;
     height: auto;
     min-height: 0;
     overflow: auto;
+  }
+
+  main.container-fluid > .row > .col-sm-6 > .var-tabs > .tab-content {
+    flex: 1 1 auto;
+    min-height: 0;
   }
 }
 
@@ -2647,6 +2648,32 @@ main.container-fluid > .row {
   height: 300px;
   overflow: auto;
   font-size: 0.875rem;
+}
+
+/* Globals and Locals variable trees share one box. Both panes are stacked
+   in the same grid cell and the inactive one is hidden with "visibility"
+   instead of "display" so that each tree keeps its scroll position. */
+.var-tabs .tab-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.var-tabs .tab-content > .tab-pane {
+  grid-area: 1 / 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+}
+
+.var-tabs .tab-content > .tab-pane.active {
+  visibility: visible;
+}
+
+/* Match the margins of the "Current file" box that has a different font size. */
+.var-tabs .var-tree {
+  margin: 0.5rem 0;
 }
 
 .var-tree .var-group {
@@ -2713,6 +2740,8 @@ main.container-fluid > .row {
 
 div.infobox-label {
   position: relative;
+  /* Keep box margins inside so that labels are positioned the same way in all boxes. */
+  display: flow-root;
 }
 
 div.infobox-label > div.infobox-label-text {
@@ -2734,6 +2763,32 @@ div.infobox-label > div.infobox-label-text {
   box-shadow: none;
 }
 
+/* Globals/Locals tabs rendered as a box label. */
+div.infobox-label > div.infobox-label-text.nav {
+  display: flex;
+  flex-wrap: nowrap;
+  padding: 0;
+  overflow: hidden;
+}
+
+.infobox-label-text .nav-link {
+  padding: 0.1em 0.5em;
+  border: 0;
+  border-radius: 0;
+  color: #555;
+}
+
+.infobox-label-text .nav-link:hover,
+.infobox-label-text .nav-link:focus {
+  color: #333;
+}
+
+.infobox-label-text .nav-link.active {
+  font-weight: bold;
+  color: #333;
+  background-color: #bababa;
+}
+
 #send_btn {
   border-color: var(--bs-border-color);
 }
@@ -2750,6 +2805,20 @@ div.infobox-label > div.infobox-label-text {
 :where(html[data-bs-theme="dark"]) div.infobox-label > div.infobox-label-text {
   color: #eee;
   background-color: #444;
+}
+
+:where(html[data-bs-theme="dark"]) .infobox-label-text .nav-link {
+  color: #aaa;
+}
+
+:where(html[data-bs-theme="dark"]) .infobox-label-text .nav-link:hover,
+:where(html[data-bs-theme="dark"]) .infobox-label-text .nav-link:focus,
+:where(html[data-bs-theme="dark"]) .infobox-label-text .nav-link.active {
+  color: #eee;
+}
+
+:where(html[data-bs-theme="dark"]) .infobox-label-text .nav-link.active {
+  background-color: #5c5c5c;
 }
 
 :where(html[data-bs-theme="dark"]) .navbar-brand img {
