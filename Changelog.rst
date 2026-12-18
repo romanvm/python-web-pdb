@@ -1,6 +1,11 @@
 Changelog
 #########
 
+v.2.2.0
+=======
+
+* **Locals** and **Globals** variable trees are combined into a single tabbed box.
+
 v.2.1.0
 =======
 

@@ -99,8 +99,14 @@ class WebPdbTestCase(SeleniumTestCase):
         self.assertEqual(expected, curr_line_tag.text)
         curr_file_tag = self.browser.find_element(By.ID, 'curr_file_code')
         self.assertIn('foo = \'foo\'', curr_file_tag.text)
+        # Locals tab is selected by default
+        locals_tag = self.browser.find_element(By.ID, 'locals')
+        self.assertIn('foo = \'foo\'', locals_tag.text)
         globals_tag = self.browser.find_element(By.ID, 'globals')
+        self.assertEqual('', globals_tag.text)
+        self.browser.find_element(By.ID, 'globals_tab').click()
         self.assertIn('foo = \'foo\'', globals_tag.text)
+        self.assertEqual('', locals_tag.text)
         if IS_PY_313:
             self.stdin.send_keys('n')
             self.send_btn.click()
@@ -179,10 +185,12 @@ class WebPdbTestCase(SeleniumTestCase):
         self.stdin.send_keys('c')
         self.send_btn.click()
         time.sleep(1)
-        locals_tag = self.browser.find_element(By.ID, 'locals')
-        self.assertIn('spam = \'spam\'', locals_tag.text)
+        self.browser.find_element(By.ID, 'locals_tab').click()
+        locals_text = self.browser.find_element(By.ID, 'locals').text
+        self.assertIn('spam = \'spam\'', locals_text)
+        self.browser.find_element(By.ID, 'globals_tab').click()
         globals_tag = self.browser.find_element(By.ID, 'globals')
-        self.assertNotEqual(globals_tag.text, locals_tag.text)
+        self.assertNotEqual(globals_tag.text, locals_text)
 
 
 class PatchStdStreamsTestCase(SeleniumTestCase):
@@ -295,6 +303,7 @@ class VariablesTreeTestCase(SeleniumTestCase):
         Test expanding and collapsing variable tree nodes
         """
         time.sleep(1)
+        self.browser.find_element(By.ID, 'globals_tab').click()
         globals_tag = self.browser.find_element(By.ID, 'globals')
         self.assertIn('data = {\'key\': \'value\'}', globals_tag.text)
         self.assertNotIn('spam = \'eggs\'', globals_tag.text)

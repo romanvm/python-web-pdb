@@ -30,20 +30,20 @@ Features
   to interact with Python scripts remotely.
 - **Current file** box tracks current position in the file being executed.
   Red line numbers indicate breakpoints, if any.
-- **Globals** and **Locals** boxes show local and global variables in the current scope.
+- **Locals** and **Globals** tabs show local and global variables in the current scope.
   Complex objects can be expanded to view their attributes, properties
   and collection items. Special variables that start and end with double underscores ``__``
   and methods are excluded (you can always view them using PDB commands).
 - Command history that stores up to 10 last unique PDB commands (accessed by arrow UP/DOWN keys).
 
-.. figure:: https://raw.githubusercontent.com/romanvm/python-web-pdb/master/web-pdb-light-mode.png
+.. figure:: https://raw.githubusercontent.com/romanvm/python-web-pdb/master/web-pdb-light-mode-0444.png
   :alt: Web-PDB screenshot
   :width: 800px
   :height: 450px
 
   *Web-PDB UI light mode*
 
-.. figure:: https://raw.githubusercontent.com/romanvm/python-web-pdb/master/web-pdb-dark-mode.png
+.. figure:: https://raw.githubusercontent.com/romanvm/python-web-pdb/master/web-pdb-dark-mode-c0eb.png
   :alt: Web-PDB screenshot
   :width: 800px
   :height: 450px
@@ -69,8 +69,8 @@ The ``set_trace()`` call will suspend your program and open a web-UI at the defa
 ``http://<your Python machine hostname or IP>:5555``,
 for example ``http://monty-python:5555``,
 and you should see the web-UI like the one on the preceding screenshot.
-Now you can use all PDB commands and features. Additional **Current file**, **Globals**
-and **Locals** information boxes help you better track your program runtime state.
+Now you can use all PDB commands and features. Additional **Current file**
+and **Locals**/**Globals** information boxes help you better track your program runtime state.
 
 **Note**: it is strongly recommended to work with the Web-PDB web-UI only in one browser session.
 With more than one browser window accessing the web-UI it may display incorrect data in one or more

@@ -40,19 +40,23 @@
           </div>
         </div>
       </div>
-      <div class="col-sm-3">
-        <div class="infobox-label">
-          <div id="globals" class="info var-tree" role="tree" aria-label="Globals"></div>
-          <div class="infobox-label-text">
-            <strong>Globals</strong>
+      <div class="col-sm-6">
+        <div class="infobox-label var-tabs">
+          <div class="tab-content">
+            <div id="locals_pane" class="tab-pane active" role="tabpanel" aria-labelledby="locals_tab">
+              <div id="locals" class="info var-tree" role="tree" aria-label="Locals"></div>
+            </div>
+            <div id="globals_pane" class="tab-pane" role="tabpanel" aria-labelledby="globals_tab">
+              <div id="globals" class="info var-tree" role="tree" aria-label="Globals"></div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="col-sm-3">
-        <div class="infobox-label">
-          <div id="locals" class="info var-tree" role="tree" aria-label="Locals"></div>
-          <div class="infobox-label-text">
-            <strong>Locals</strong>
+          <div class="infobox-label-text nav" role="tablist">
+            <button id="locals_tab" class="nav-link active" type="button" role="tab"
+                data-bs-toggle="tab" data-bs-target="#locals_pane"
+                aria-controls="locals_pane" aria-selected="true">Locals</button>
+            <button id="globals_tab" class="nav-link" type="button" role="tab"
+                data-bs-toggle="tab" data-bs-target="#globals_pane"
+                aria-controls="globals_pane" aria-selected="false">Globals</button>
           </div>
         </div>
       </div>
