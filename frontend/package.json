@@ -36,7 +36,7 @@
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.2",
     "css-loader": "^7.1.5",
-    "eslint": "^10.14.0",
+    "eslint": "^10.17.0",
     "globals": "^17.13.0",
     "mini-css-extract-plugin": "^2.10.2",
     "prismjs": "^1.30.0",
