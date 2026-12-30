@@ -5,6 +5,8 @@ v.2.2.0
 =======
 
 * **Locals** and **Globals** variable trees are combined into a single tabbed box.
+* Fixed a security issue: web pages from other origins could connect to the debugger console
+  and run code in the debugged process.
 
 v.2.1.0
 =======

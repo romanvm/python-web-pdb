@@ -442,6 +442,14 @@ class AsyncioServer:
             await writer.drain()
             return
 
+        # Browsers let any web page open a WebSocket to any address, but always send
+        # the origin of the page. Only the page from this server may use the console.
+        _, _, origin_host = headers.get('origin', '').partition('://')
+        if 'origin' in headers and origin_host.lower() != headers.get('host', '').lower():
+            writer.write(b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n')
+            await writer.drain()
+            return
+
         accept = _ws_accept_key(ws_key)
         handshake = (
             'HTTP/1.1 101 Switching Protocols\r\n'
